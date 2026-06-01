@@ -18,11 +18,7 @@ class User < ApplicationRecord
   }, if: :password_required?
 
   def self.guest
-    find_or_create_by!(email: "guest@example.com") do | user |
-      user.password = SecureRandom.urlsafe_base64
-      user.name = "ゲストユーザー"
-      user.guest = true
-    end
+    find_by!(email: "guest@example.com") 
   end
 
   # def guest?

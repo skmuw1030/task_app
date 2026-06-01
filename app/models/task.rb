@@ -94,6 +94,7 @@ class Task < ApplicationRecord
   end
 
   def fit_in_time?(minutes)
+    return false if status == "完了"
     return false if minutes.nil?
     return false if estimated_minutes.nil?
 
